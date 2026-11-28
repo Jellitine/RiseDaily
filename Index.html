@@ -1,0 +1,2686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>RiseDaily 5.1</title>
+
+<style>
+:root{
+  --bg:#eef2ff;
+  --bg2:#f8fafc;
+  --card:rgba(255,255,255,.76);
+  --solid:rgba(255,255,255,.94);
+  --text:#172033;
+  --muted:#687386;
+  --border:rgba(255,255,255,.75);
+  --accent:#6d5dfc;
+  --accent2:#ad75ff;
+  --success:#16a47b;
+  --danger:#e6546c;
+  --shadow:0 20px 55px rgba(40,50,100,.14);
+  --radius:23px;
+}
+
+body.dark{
+  --bg:#0d1424;
+  --bg2:#151d30;
+  --card:rgba(25,36,60,.82);
+  --solid:rgba(31,44,72,.96);
+  --text:#f3f5ff;
+  --muted:#aab4c9;
+  --border:rgba(255,255,255,.1);
+  --shadow:0 20px 55px rgba(0,0,0,.32);
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html,body{
+  width:100%;
+  max-width:100%;
+  min-height:100%;
+  overflow-x:hidden;
+}
+
+body{
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(circle at 8% 8%,rgba(143,124,255,.28),transparent 28%),
+    radial-gradient(circle at 95% 5%,rgba(92,218,189,.2),transparent 25%),
+    linear-gradient(135deg,var(--bg),var(--bg2));
+  -webkit-text-size-adjust:100%;
+  transition:.25s ease;
+}
+
+button,input,textarea,select{
+  font:inherit;
+}
+
+button{
+  border:0;
+  cursor:pointer;
+  color:inherit;
+  touch-action:manipulation;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible{
+  outline:3px solid rgba(109,93,252,.35);
+  outline-offset:2px;
+}
+
+.app{
+  display:flex;
+  min-height:100vh;
+  width:100%;
+}
+
+.sidebar{
+  position:sticky;
+  top:0;
+  z-index:30;
+  width:260px;
+  height:100vh;
+  padding:24px 15px;
+  display:flex;
+  flex-direction:column;
+  flex-shrink:0;
+  background:rgba(255,255,255,.28);
+  backdrop-filter:blur(28px);
+  -webkit-backdrop-filter:blur(28px);
+  border-right:1px solid var(--border);
+  transition:transform .3s ease;
+}
+
+body.dark .sidebar{
+  background:rgba(13,20,36,.62);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:8px 12px 28px;
+}
+
+.brand-icon{
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  border-radius:15px;
+  font-size:22px;
+  background:linear-gradient(135deg,var(--accent),#c568ff);
+  box-shadow:0 12px 25px rgba(109,93,252,.3);
+}
+
+.brand h1{
+  font-size:20px;
+}
+
+.brand small{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.nav{
+  display:grid;
+  gap:8px;
+}
+
+.nav-button{
+  width:100%;
+  min-height:45px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 14px;
+  color:var(--muted);
+  text-align:left;
+  border-radius:15px;
+  background:transparent;
+  transition:.25s ease;
+}
+
+.nav-button:hover,
+.nav-button.active{
+  color:var(--text);
+  background:var(--solid);
+  box-shadow:0 8px 22px rgba(30,41,80,.08);
+}
+
+.nav-button.active{
+  color:var(--accent);
+  font-weight:800;
+}
+
+.nav-icon{
+  width:25px;
+  text-align:center;
+  font-size:18px;
+}
+
+.sidebar-bottom{
+  margin-top:auto;
+  display:grid;
+  gap:10px;
+}
+
+.mini-streak{
+  padding:17px;
+  color:#fff;
+  border-radius:19px;
+  background:linear-gradient(135deg,#17213a,#4b429d);
+  box-shadow:0 16px 30px rgba(42,38,104,.22);
+}
+
+.mini-streak span{
+  display:block;
+  font-size:12px;
+  opacity:.78;
+}
+
+.mini-streak strong{
+  display:block;
+  margin:5px 0;
+  font-size:26px;
+}
+
+.export-button{
+  min-height:44px;
+  padding:12px 14px;
+  color:var(--muted);
+  text-align:left;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--card);
+}
+
+.main{
+  width:min(1300px,100%);
+  min-width:0;
+  margin:0 auto;
+  padding:28px clamp(16px,4vw,52px) 70px;
+  overflow:hidden;
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  margin-bottom:30px;
+}
+
+.mobile-menu{
+  display:none;
+  width:43px;
+  height:43px;
+  place-items:center;
+  flex:0 0 auto;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:var(--card);
+  font-size:20px;
+}
+
+.greeting{
+  min-width:0;
+}
+
+.greeting small{
+  color:var(--muted);
+}
+
+.greeting h2{
+  margin-top:5px;
+  font-size:clamp(25px,4vw,38px);
+  letter-spacing:-1.5px;
+}
+
+.date-pill{
+  padding:11px 15px;
+  color:var(--muted);
+  border:1px solid var(--border);
+  border-radius:999px;
+  background:var(--card);
+  white-space:nowrap;
+  font-size:13px;
+}
+
+.page{
+  display:none;
+  animation:fade .3s ease;
+}
+
+.page.active{
+  display:block;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.hero-grid,
+.two-column,
+.timer-layout{
+  display:grid;
+  gap:20px;
+}
+
+.hero-grid{
+  grid-template-columns:1.3fr .7fr;
+}
+
+.two-column{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+.timer-layout{
+  grid-template-columns:minmax(0,1fr) 310px;
+  align-items:start;
+}
+
+.card{
+  width:100%;
+  min-width:0;
+  padding:clamp(19px,3vw,30px);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  background:var(--card);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  overflow:hidden;
+}
+
+.card-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:19px;
+}
+
+.card-title h3{
+  font-size:18px;
+}
+
+.card-title span{
+  color:var(--muted);
+  font-size:13px;
+}
+
+.quote-card{
+  min-height:315px;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  color:#fff;
+  background:
+    linear-gradient(135deg,rgba(76,66,171,.95),rgba(145,81,190,.87)),
+    radial-gradient(circle at top right,#fff,transparent);
+}
+
+.quote-card::after{
+  content:"“";
+  position:absolute;
+  top:-28px;
+  right:25px;
+  color:rgba(255,255,255,.12);
+  font:bold 190px Georgia,serif;
+}
+
+.quote-category{
+  position:relative;
+  z-index:1;
+  display:inline-block;
+  padding:7px 11px;
+  color:#eeeaff;
+  border:1px solid rgba(255,255,255,.24);
+  border-radius:999px;
+  background:rgba(255,255,255,.13);
+  font-size:12px;
+}
+
+.quote-text{
+  position:relative;
+  z-index:1;
+  max-width:750px;
+  margin:25px 0;
+  overflow-wrap:anywhere;
+  font-size:clamp(24px,3.3vw,36px);
+  font-weight:800;
+  line-height:1.18;
+  letter-spacing:-1px;
+}
+
+.quote-author{
+  position:relative;
+  z-index:1;
+  color:rgba(255,255,255,.78);
+  font-size:14px;
+}
+
+.quote-actions{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:22px;
+}
+
+.light-button,
+.primary-button,
+.ghost-button,
+.danger-button{
+  min-height:42px;
+  padding:10px 14px;
+  border-radius:13px;
+  transition:.25s ease;
+  font-weight:700;
+  font-size:13px;
+}
+
+.light-button{
+  color:#fff;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.17);
+}
+
+.primary-button{
+  color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 9px 19px rgba(109,93,252,.22);
+}
+
+.ghost-button{
+  color:var(--accent);
+  background:rgba(109,93,252,.1);
+}
+
+.danger-button{
+  color:var(--danger);
+  background:rgba(230,84,108,.1);
+}
+
+.light-button:hover,
+.primary-button:hover,
+.ghost-button:hover,
+.danger-button:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.06);
+}
+
+.stat-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+
+.stat{
+  min-height:125px;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  border:1px solid var(--border);
+  border-radius:20px;
+  background:var(--solid);
+}
+
+.stat-icon{
+  color:var(--accent);
+  font-size:22px;
+}
+
+.stat strong{
+  display:block;
+  font-size:27px;
+}
+
+.stat span{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.progress-track{
+  width:100%;
+  height:10px;
+  overflow:hidden;
+  border-radius:999px;
+  background:rgba(120,130,160,.15);
+}
+
+.progress-bar{
+  width:0;
+  height:100%;
+  border-radius:inherit;
+  background:linear-gradient(90deg,var(--accent),#c36cff);
+  transition:width .4s ease;
+}
+
+.goal-list{
+  display:grid;
+  gap:11px;
+}
+
+.goal-row{
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px;
+  border-radius:15px;
+  background:rgba(127,127,170,.08);
+}
+
+.goal-row.completed{
+  opacity:.65;
+}
+
+.goal-row.completed .goal-text{
+  text-decoration:line-through;
+}
+
+.goal-check{
+  width:25px;
+  height:25px;
+  flex:0 0 auto;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  border:2px solid var(--accent);
+  border-radius:50%;
+  background:transparent;
+}
+
+.goal-row.completed .goal-check{
+  border-color:var(--success);
+  background:var(--success);
+}
+
+.goal-text{
+  min-width:0;
+  flex:1;
+  overflow-wrap:anywhere;
+  font-size:14px;
+  font-weight:650;
+}
+
+.icon-button{
+  width:32px;
+  height:32px;
+  flex:0 0 auto;
+  display:grid;
+  place-items:center;
+  color:var(--muted);
+  border-radius:10px;
+  background:transparent;
+}
+
+.icon-button:hover{
+  color:var(--danger);
+  background:rgba(230,84,108,.1);
+}
+
+.add-goal,
+.search-row{
+  display:flex;
+  gap:9px;
+}
+
+.add-goal{
+  margin-top:15px;
+}
+
+.input,
+.textarea,
+.select{
+  width:100%;
+  max-width:100%;
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:var(--solid);
+}
+
+.input,
+.select{
+  height:44px;
+  padding:0 13px;
+}
+
+.textarea{
+  min-height:170px;
+  padding:14px;
+  resize:vertical;
+}
+
+.input,
+.textarea,
+.select{
+  font-size:16px;
+}
+
+.input::placeholder,
+.textarea::placeholder{
+  color:var(--muted);
+}
+
+.affirmation{
+  padding:19px;
+  color:#fff;
+  border-radius:18px;
+  background:linear-gradient(135deg,#149f8c,#55c79e);
+  box-shadow:0 15px 30px rgba(31,160,132,.18);
+}
+
+.affirmation p{
+  font-size:20px;
+  line-height:1.35;
+  font-weight:750;
+}
+
+.affirmation small{
+  display:block;
+  margin-top:13px;
+  opacity:.78;
+}
+
+.mood-options{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+}
+
+.mood-button{
+  min-width:48px;
+  min-height:46px;
+  padding:8px 13px;
+  border:1px solid transparent;
+  border-radius:13px;
+  background:rgba(127,127,170,.1);
+  font-size:20px;
+}
+
+.mood-button.active{
+  border-color:var(--accent);
+  background:rgba(109,93,252,.13);
+}
+
+.saved-list{
+  display:grid;
+  gap:12px;
+  margin-top:18px;
+}
+
+.saved-quote{
+  padding:16px;
+  overflow-wrap:anywhere;
+  border-radius:16px;
+  background:rgba(127,127,170,.09);
+}
+
+.saved-quote p{
+  line-height:1.5;
+  font-weight:650;
+}
+
+.saved-quote small{
+  display:block;
+  margin-top:8px;
+  color:var(--muted);
+}
+
+.saved-actions{
+  display:flex;
+  gap:8px;
+  margin-top:11px;
+}
+
+.section-label{
+  display:block;
+  margin:17px 0 8px;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.8px;
+}
+
+.timer-main{
+  text-align:center;
+}
+
+.timer-label{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 14px;
+  color:var(--accent);
+  border-radius:999px;
+  background:rgba(109,93,252,.1);
+  font-size:13px;
+  font-weight:800;
+}
+
+.timer-display{
+  width:100%;
+  margin:24px 0 18px;
+  overflow:hidden;
+  font-size:clamp(58px,12vw,120px);
+  font-variant-numeric:tabular-nums;
+  font-weight:850;
+  line-height:1;
+  letter-spacing:-5px;
+  white-space:nowrap;
+}
+
+.timer-status{
+  min-height:22px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.timer-inputs{
+  max-width:460px;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin:24px auto 10px;
+}
+
+.timer-input-group label{
+  display:block;
+  margin-bottom:6px;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+}
+
+.timer-input{
+  width:100%;
+  min-width:0;
+  height:48px;
+  padding:0 7px;
+  color:var(--text);
+  text-align:center;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:var(--solid);
+  font-size:18px;
+  font-weight:800;
+}
+
+.timer-controls{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:18px;
+}
+
+.timer-hotbar{
+  position:sticky;
+  top:25px;
+}
+
+.hotbar-title{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:14px;
+  font-size:17px;
+}
+
+.preset-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+}
+
+.preset-button{
+  min-height:44px;
+  padding:10px 8px;
+  color:var(--muted);
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:var(--solid);
+  font-size:12px;
+  font-weight:750;
+}
+
+.preset-button.active,
+.preset-button:hover{
+  color:var(--accent);
+  border-color:var(--accent);
+  background:rgba(109,93,252,.1);
+}
+
+.alarm-options{
+  display:grid;
+  gap:8px;
+}
+
+.alarm-option{
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:10px;
+  color:var(--muted);
+  border-radius:12px;
+  background:rgba(127,127,170,.08);
+  cursor:pointer;
+  font-size:13px;
+}
+
+.alarm-option input{
+  accent-color:var(--accent);
+}
+
+.timer-mini-status{
+  margin-top:15px;
+  padding:13px;
+  color:var(--muted);
+  border-radius:14px;
+  background:rgba(127,127,170,.08);
+  font-size:12px;
+  line-height:1.5;
+}
+
+.reward-grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:12px;
+}
+
+.reward{
+  padding:17px 10px;
+  text-align:center;
+  opacity:.42;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:var(--solid);
+}
+
+.reward.unlocked{
+  opacity:1;
+  border-color:var(--accent);
+}
+
+.reward-icon{
+  display:block;
+  margin-bottom:8px;
+  font-size:27px;
+}
+
+.reward strong{
+  display:block;
+  font-size:13px;
+}
+
+.reward small{
+  color:var(--muted);
+  font-size:10px;
+}
+
+.weekly-bars{
+  height:190px;
+  display:flex;
+  align-items:end;
+  justify-content:space-around;
+  gap:12px;
+  padding:20px 6px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.week-day{
+  height:100%;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:end;
+  gap:8px;
+}
+
+.week-bar{
+  width:min(35px,70%);
+  min-height:8px;
+  border-radius:10px 10px 2px 2px;
+  background:linear-gradient(180deg,var(--accent2),var(--accent));
+}
+
+.week-day span{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.settings-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  padding:16px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.settings-row:last-child{
+  border-bottom:0;
+}
+
+.settings-row strong{
+  display:block;
+  margin-bottom:4px;
+  font-size:14px;
+}
+
+.settings-row span{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.color-options{
+  display:flex;
+  gap:9px;
+}
+
+.color-dot{
+  width:31px;
+  height:31px;
+  border:3px solid transparent;
+  border-radius:50%;
+}
+
+.color-dot.active{
+  border-color:var(--text);
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+
+.toast{
+  position:fixed;
+  z-index:100;
+  right:22px;
+  bottom:22px;
+  max-width:330px;
+  padding:14px 17px;
+  color:#fff;
+  border-radius:14px;
+  background:#1d2740;
+  box-shadow:0 15px 35px rgba(0,0,0,.22);
+  transform:translateY(130px);
+  transition:transform .3s ease;
+  font-size:13px;
+}
+
+.toast.show{
+  transform:translateY(0);
+}
+
+@media(max-width:1050px){
+  .hero-grid,
+  .timer-layout{
+    grid-template-columns:1fr;
+  }
+
+  .timer-hotbar{
+    position:static;
+  }
+}
+
+@media(max-width:800px){
+  .sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    z-index:50;
+    width:min(290px,86vw);
+    height:100dvh;
+    overflow-y:auto;
+    padding:18px 13px;
+    transform:translateX(-110%);
+    transition:transform .3s ease;
+    box-shadow:20px 0 50px rgba(0,0,0,.2);
+  }
+
+  .sidebar.open{
+    transform:translateX(0);
+  }
+
+  .main{
+    width:100%;
+    padding:14px 12px 44px;
+  }
+
+  .mobile-menu{
+    display:grid;
+  }
+
+  .topbar{
+    align-items:center;
+    margin-bottom:22px;
+  }
+
+  .greeting{
+    min-width:0;
+    flex:1;
+  }
+
+  .greeting small{
+    display:block;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    font-size:11px;
+  }
+
+  .greeting h2{
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    font-size:24px;
+  }
+
+  .date-pill{
+    display:none;
+  }
+
+  .hero-grid,
+  .two-column,
+  .timer-layout{
+    width:100%;
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+
+  .stat-grid{
+    gap:10px;
+  }
+
+  .card{
+    padding:17px;
+    border-radius:20px;
+  }
+
+  .quote-card{
+    min-height:350px;
+    padding:20px;
+  }
+
+  .quote-text{
+    margin:24px 0;
+    font-size:clamp(24px,7vw,34px);
+  }
+
+  .quote-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+  }
+
+  .quote-actions button{
+    min-height:44px;
+    padding:9px 7px;
+    font-size:12px;
+  }
+
+  .quote-actions button:last-child{
+    grid-column:span 2;
+  }
+
+  .stat{
+    min-height:108px;
+    padding:14px;
+  }
+
+  .stat strong{
+    font-size:23px;
+  }
+
+  .stat span{
+    display:block;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+
+  .add-goal,
+  .search-row{
+    flex-direction:column;
+  }
+
+  .add-goal .primary-button,
+  .search-row .select{
+    width:100%;
+    max-width:none!important;
+  }
+
+  .saved-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+  }
+
+  .timer-display{
+    margin:25px 0 18px;
+    font-size:clamp(52px,17vw,88px);
+    letter-spacing:-4px;
+  }
+
+  .timer-inputs{
+    width:100%;
+    max-width:none;
+    gap:7px;
+  }
+
+  .timer-input{
+    height:50px;
+    padding:0 4px;
+    font-size:17px;
+  }
+
+  .timer-controls{
+    width:100%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+  }
+
+  .timer-controls button{
+    width:100%;
+    min-height:46px;
+    padding:10px 7px;
+    font-size:12px;
+  }
+
+  .timer-controls button:last-child{
+    grid-column:span 2;
+  }
+
+  .reward-grid{
+    display:flex;
+    overflow-x:auto;
+    gap:10px;
+    padding-bottom:8px;
+    scroll-snap-type:x mandatory;
+  }
+
+  .reward{
+    min-width:105px;
+    flex:0 0 105px;
+    scroll-snap-align:start;
+  }
+
+  .settings-row{
+    align-items:flex-start;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .settings-row .input,
+  .settings-row .primary-button,
+  .settings-row .danger-button{
+    width:100%;
+    max-width:none!important;
+  }
+
+  .color-options{
+    width:100%;
+    justify-content:space-between;
+  }
+
+  .color-dot{
+    width:34px;
+    height:34px;
+  }
+
+  .toast{
+    right:12px;
+    bottom:12px;
+    left:12px;
+    max-width:none;
+    text-align:center;
+  }
+}
+
+@media(max-width:380px){
+  .main{
+    padding-right:9px;
+    padding-left:9px;
+  }
+
+  .card{
+    padding:14px;
+  }
+
+  .quote-card{
+    padding:17px;
+  }
+
+  .quote-text{
+    font-size:23px;
+  }
+
+  .stat{
+    padding:12px 10px;
+  }
+
+  .stat strong{
+    font-size:21px;
+  }
+
+  .timer-display{
+    font-size:48px;
+    letter-spacing:-3px;
+  }
+
+  .timer-inputs{
+    gap:4px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon">☀</div>
+      <div>
+        <h1>RiseDaily</h1>
+        <small>Version 5.1</small>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-button active" data-page="dashboard">
+        <span class="nav-icon">⌂</span> Dashboard
+      </button>
+
+      <button class="nav-button" data-page="quotes">
+        <span class="nav-icon">❝</span> Quotes
+      </button>
+
+      <button class="nav-button" data-page="goals">
+        <span class="nav-icon">✓</span> Daily Goals
+      </button>
+
+      <button class="nav-button" data-page="journal">
+        <span class="nav-icon">✎</span> Journal
+      </button>
+
+      <button class="nav-button" data-page="timer">
+        <span class="nav-icon">◷</span> Timer
+      </button>
+
+      <button class="nav-button" data-page="progress">
+        <span class="nav-icon">▥</span> Progress
+      </button>
+
+      <button class="nav-button" data-page="settings">
+        <span class="nav-icon">⚙</span> Settings
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="mini-streak">
+        <span>Current streak</span>
+        <strong><span id="sideStreak">0</span> days</strong>
+        <span>Keep showing up.</span>
+      </div>
+
+      <button class="export-button" id="exportButton">
+        ⇩ &nbsp; Export my data
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <button class="mobile-menu" id="mobileMenu">☰</button>
+
+      <div class="greeting">
+        <small id="currentDate"></small>
+        <h2 id="greetingText">Good morning.</h2>
+      </div>
+
+      <div class="date-pill" id="datePill"></div>
+    </div>
+
+    <section class="page active" id="dashboard">
+      <div class="hero-grid">
+        <article class="card quote-card">
+          <div>
+            <span class="quote-category" id="dashQuoteCategory"></span>
+            <p class="quote-text" id="dashQuoteText"></p>
+            <p class="quote-author" id="dashQuoteAuthor"></p>
+          </div>
+
+          <div class="quote-actions">
+            <button class="light-button" id="newQuoteButton">↻ New quote</button>
+            <button class="light-button" id="saveDashQuoteButton">♡ Save quote</button>
+            <button class="light-button" id="shareDashQuoteButton">↗ Share</button>
+          </div>
+        </article>
+
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="stat-icon">🔥</div>
+            <div>
+              <strong id="dashStreak">0</strong>
+              <span>day streak</span>
+            </div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-icon">✓</div>
+            <div>
+              <strong id="dashGoals">0%</strong>
+              <span>goals complete</span>
+            </div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-icon">♡</div>
+            <div>
+              <strong id="dashSaved">0</strong>
+              <span>saved quotes</span>
+            </div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-icon">★</div>
+            <div>
+              <strong id="dashReward">Begin</strong>
+              <span>next milestone</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-column" style="margin-top:20px;">
+        <article class="card">
+          <div class="card-title">
+            <h3>Today's goals</h3>
+            <span id="goalProgressText">0 of 0</span>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-bar" id="goalProgressBar"></div>
+          </div>
+
+          <div class="goal-list" id="dashGoalList" style="margin-top:18px;"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <h3>Daily affirmation</h3>
+            <span>For you</span>
+          </div>
+
+          <div class="affirmation">
+            <p id="affirmationText"></p>
+            <small>Read it slowly and let it settle.</small>
+          </div>
+
+          <button class="ghost-button" id="newAffirmationButton" style="margin-top:15px;">
+            Show another affirmation
+          </button>
+        </article>
+      </div>
+
+      <article class="card" style="margin-top:20px;">
+        <div class="card-title">
+          <h3>How are you feeling?</h3>
+          <span id="moodText">No mood selected</span>
+        </div>
+
+        <div class="mood-options">
+          <button class="mood-button" data-mood="😊">😊</button>
+          <button class="mood-button" data-mood="🙂">🙂</button>
+          <button class="mood-button" data-mood="😐">😐</button>
+          <button class="mood-button" data-mood="😟">😟</button>
+          <button class="mood-button" data-mood="😴">😴</button>
+          <button class="mood-button" data-mood="💪">💪</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="page" id="quotes">
+      <article class="card">
+        <div class="card-title">
+          <h3>Motivation library</h3>
+          <span id="quoteCount"></span>
+        </div>
+
+        <div class="search-row">
+          <input class="input" id="quoteSearch" placeholder="Search saved quotes">
+
+          <select class="select" id="quoteCategory">
+            <option value="all">All categories</option>
+            <option value="discipline">Discipline</option>
+            <option value="confidence">Confidence</option>
+            <option value="growth">Growth</option>
+            <option value="calm">Calm</option>
+            <option value="success">Success</option>
+          </select>
+        </div>
+
+        <div class="quote-card" style="margin:20px 0;">
+          <span class="quote-category" id="libraryQuoteCategory"></span>
+          <p class="quote-text" id="libraryQuoteText"></p>
+          <p class="quote-author" id="libraryQuoteAuthor"></p>
+
+          <div class="quote-actions">
+            <button class="light-button" id="libraryNewQuote">↻ New quote</button>
+            <button class="light-button" id="librarySaveQuote">♡ Save quote</button>
+            <button class="light-button" id="libraryShareQuote">↗ Share</button>
+          </div>
+        </div>
+
+        <div class="card-title">
+          <h3>Saved quotes</h3>
+          <span>Stored on this phone</span>
+        </div>
+
+        <div class="saved-list" id="savedQuotesList"></div>
+      </article>
+    </section>
+
+    <section class="page" id="goals">
+      <div class="two-column">
+        <article class="card">
+          <div class="card-title">
+            <h3>Today's goals</h3>
+            <span>Small steps count</span>
+          </div>
+
+          <div class="goal-list" id="mainGoalList"></div>
+
+          <form class="add-goal" id="goalForm">
+            <input class="input" id="goalInput" placeholder="Add a goal for today">
+            <button class="primary-button">Add goal</button>
+          </form>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <h3>Completion</h3>
+            <span id="mainGoalPercent">0%</span>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-bar" id="mainGoalBar"></div>
+          </div>
+
+          <p style="margin-top:20px;color:var(--muted);line-height:1.7;">
+            Complete all of today's goals to increase your streak. Goals reset
+            automatically when a new day begins.
+          </p>
+
+          <button class="ghost-button" id="resetGoalsButton" style="margin-top:18px;">
+            Reset today's goals
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="journal">
+      <div class="two-column">
+        <article class="card">
+          <div class="card-title">
+            <h3>Today's journal</h3>
+            <span id="journalDate"></span>
+          </div>
+
+          <textarea class="textarea" id="journalInput"
+            placeholder="Write what is on your mind. What went well? What are you learning?"></textarea>
+
+          <button class="primary-button" id="saveJournalButton" style="margin-top:15px;">
+            Save journal entry
+          </button>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            <h3>Reflection prompts</h3>
+            <span>Choose one</span>
+          </div>
+
+          <div class="goal-list">
+            <button class="ghost-button prompt-button">
+              What is one thing I can control today?
+            </button>
+
+            <button class="ghost-button prompt-button">
+              What progress am I proud of?
+            </button>
+
+            <button class="ghost-button prompt-button">
+              What would make today meaningful?
+            </button>
+
+            <button class="ghost-button prompt-button">
+              What do I need to let go of?
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="timer">
+      <div class="timer-layout">
+        <article class="card timer-main">
+          <div class="timer-label">◷ &nbsp; Focus Timer</div>
+
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="timer-status" id="timerStatus">Ready when you are.</div>
+
+          <div class="timer-inputs">
+            <div class="timer-input-group">
+              <label for="hoursInput">Hours</label>
+              <input class="timer-input" id="hoursInput" type="number" min="0" max="99" value="0">
+            </div>
+
+            <div class="timer-input-group">
+              <label for="minutesInput">Minutes</label>
+              <input class="timer-input" id="minutesInput" type="number" min="0" max="59" value="25">
+            </div>
+
+            <div class="timer-input-group">
+              <label for="secondsInput">Seconds</label>
+              <input class="timer-input" id="secondsInput" type="number" min="0" max="59" value="0">
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button class="primary-button" id="applyTimerButton">Apply time</button>
+            <button class="ghost-button" id="pauseTimerButton">Start</button>
+            <button class="ghost-button" id="resetTimerButton">Reset</button>
+            <button class="danger-button" id="stopAlarmButton" style="display:none;">
+              Stop alarm
+            </button>
+          </div>
+        </article>
+
+        <aside class="card timer-hotbar">
+          <div class="hotbar-title">
+            <span>◷</span>
+            <strong>Timer hotbar</strong>
+          </div>
+
+          <span class="section-label" style="margin-top:0;">Presets</span>
+
+          <div class="preset-grid">
+            <button class="preset-button" data-minutes="5">5 min</button>
+            <button class="preset-button" data-minutes="10">10 min</button>
+            <button class="preset-button" data-minutes="15">15 min</button>
+            <button class="preset-button active" data-minutes="25">25 min</button>
+            <button class="preset-button" data-minutes="30">30 min</button>
+            <button class="preset-button" data-minutes="45">45 min</button>
+            <button class="preset-button" data-minutes="60">60 min</button>
+            <button class="preset-button" data-minutes="90">90 min</button>
+          </div>
+
+          <span class="section-label">Finish alarm</span>
+
+          <div class="alarm-options">
+            <label class="alarm-option">
+              <input type="radio" name="alarm" value="soft" checked>
+              Soft bell
+            </label>
+
+            <label class="alarm-option">
+              <input type="radio" name="alarm" value="double">
+              Double bell
+            </label>
+
+            <label class="alarm-option">
+              <input type="radio" name="alarm" value="bright">
+              Bright chime
+            </label>
+
+            <label class="alarm-option">
+              <input type="radio" name="alarm" value="silent">
+              Silent mode
+            </label>
+          </div>
+
+          <button class="ghost-button" id="testAlarmButton" style="width:100%;margin-top:14px;">
+            Test repeating alarm
+          </button>
+
+          <button class="ghost-button" id="notificationButton" style="width:100%;margin-top:9px;">
+            Allow notifications
+          </button>
+
+          <div class="timer-mini-status">
+            When the timer finishes, the alarm repeats until you press
+            <strong>Stop alarm</strong>.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page" id="progress">
+      <article class="card">
+        <div class="card-title">
+          <h3>Weekly progress</h3>
+          <span>Completed goals</span>
+        </div>
+
+        <div class="weekly-bars" id="weeklyBars"></div>
+      </article>
+
+      <article class="card" style="margin-top:20px;">
+        <div class="card-title">
+          <h3>Milestone rewards</h3>
+          <span>Keep building consistency</span>
+        </div>
+
+        <div class="reward-grid">
+          <div class="reward" data-reward="3">
+            <span class="reward-icon">🌱</span>
+            <strong>First steps</strong>
+            <small>3 days</small>
+          </div>
+
+          <div class="reward" data-reward="7">
+            <span class="reward-icon">🔥</span>
+            <strong>On fire</strong>
+            <small>7 days</small>
+          </div>
+
+          <div class="reward" data-reward="14">
+            <span class="reward-icon">⚡</span>
+            <strong>Momentum</strong>
+            <small>14 days</small>
+          </div>
+
+          <div class="reward" data-reward="30">
+            <span class="reward-icon">🏆</span>
+            <strong>Champion</strong>
+            <small>30 days</small>
+          </div>
+
+          <div class="reward" data-reward="60">
+            <span class="reward-icon">👑</span>
+            <strong>Unstoppable</strong>
+            <small>60 days</small>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="page" id="settings">
+      <article class="card">
+        <div class="card-title">
+          <h3>Settings</h3>
+          <span>Saved automatically</span>
+        </div>
+
+        <div class="settings-row">
+          <div>
+            <strong>Your name</strong>
+            <span>Used for your personalized greeting</span>
+          </div>
+
+          <input class="input" id="nameInput" style="max-width:190px;" placeholder="Your name">
+        </div>
+
+        <div class="settings-row">
+          <div>
+            <strong>Appearance</strong>
+            <span>Switch between light and dark mode</span>
+          </div>
+
+          <button class="primary-button" id="settingsThemeButton">
+            Toggle appearance
+          </button>
+        </div>
+
+        <div class="settings-row">
+          <div>
+            <strong>Accent color</strong>
+            <span>Choose your RiseDaily color</span>
+          </div>
+
+          <div class="color-options">
+            <button class="color-dot" data-color="#6d5dfc" style="background:#6d5dfc;"></button>
+            <button class="color-dot" data-color="#e15b9a" style="background:#e15b9a;"></button>
+            <button class="color-dot" data-color="#159f87" style="background:#159f87;"></button>
+            <button class="color-dot" data-color="#e29b2d" style="background:#e29b2d;"></button>
+            <button class="color-dot" data-color="#3085d6" style="background:#3085d6;"></button>
+          </div>
+        </div>
+
+        <div class="settings-row">
+          <div>
+            <strong>Reset application</strong>
+            <span>Remove all locally saved RiseDaily data</span>
+          </div>
+
+          <button class="danger-button" id="resetAppButton">
+            Reset all
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY="riseDaily4";
+
+const quotes=[
+  {text:"You do not need a perfect day. You need one honest step.",author:"RiseDaily",category:"growth"},
+  {text:"Discipline is choosing what you want most over what you want now.",author:"RiseDaily",category:"discipline"},
+  {text:"Your pace is allowed to be slow as long as you keep moving.",author:"RiseDaily",category:"calm"},
+  {text:"Confidence grows every time you keep a promise to yourself.",author:"RiseDaily",category:"confidence"},
+  {text:"Small actions repeated daily become a life you can be proud of.",author:"RiseDaily",category:"success"},
+  {text:"Start before you feel ready. Clarity often follows action.",author:"RiseDaily",category:"growth"},
+  {text:"You can begin again without making yesterday your identity.",author:"RiseDaily",category:"calm"},
+  {text:"The work becomes lighter when you stop negotiating with your goals.",author:"RiseDaily",category:"discipline"},
+  {text:"You are capable of more than your most difficult morning suggests.",author:"RiseDaily",category:"confidence"},
+  {text:"Success is built quietly, one useful choice at a time.",author:"RiseDaily",category:"success"}
+];
+
+const affirmations=[
+  "I can take this day one clear step at a time.",
+  "I am allowed to grow at my own pace.",
+  "My effort matters, even when progress feels quiet.",
+  "I can choose focus over pressure.",
+  "I am becoming more consistent every day.",
+  "I can begin again without judging myself.",
+  "I have enough strength for the next step."
+];
+
+const defaultGoals=[
+  {id:1,text:"Drink enough water",completed:false},
+  {id:2,text:"Move my body for 20 minutes",completed:false},
+  {id:3,text:"Complete one important task",completed:false}
+];
+
+const defaultState={
+  name:"",
+  dark:false,
+  accent:"#6d5dfc",
+  quoteIndex:0,
+  savedQuotes:[],
+  affirmationIndex:0,
+  mood:"",
+  journal:{},
+  goals:defaultGoals,
+  goalDate:"",
+  streak:0,
+  lastCompletedDate:"",
+  completedDays:{},
+  timerAlarm:"soft",
+  timerPreset:25
+};
+
+let state=loadState();
+let currentQuoteIndex=Number(state.quoteIndex)||0;
+let alarmLoop=null;
+let audioContext=null;
+
+const timer={
+  totalSeconds:(state.timerPreset||25)*60,
+  remainingSeconds:(state.timerPreset||25)*60,
+  running:false,
+  interval:null
+};
+
+function loadState(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+    return{
+      ...defaultState,
+      ...(saved||{}),
+      goals:Array.isArray(saved?.goals)?saved.goals:[...defaultGoals],
+      savedQuotes:Array.isArray(saved?.savedQuotes)?saved.savedQuotes:[],
+      journal:saved?.journal||{},
+      completedDays:saved?.completedDays||{}
+    };
+  }catch{
+    return{
+      ...defaultState,
+      goals:[...defaultGoals],
+      savedQuotes:[],
+      journal:{},
+      completedDays:{}
+    };
+  }
+}
+
+function saveState(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+}
+
+function todayKey(){
+  const date=new Date();
+
+  return[
+    date.getFullYear(),
+    String(date.getMonth()+1).padStart(2,"0"),
+    String(date.getDate()).padStart(2,"0")
+  ].join("-");
+}
+
+function formatDate(date=new Date()){
+  return date.toLocaleDateString(undefined,{
+    weekday:"long",
+    month:"long",
+    day:"numeric",
+    year:"numeric"
+  });
+}
+
+function showToast(message){
+  const element=document.getElementById("toast");
+
+  element.textContent=message;
+  element.classList.add("show");
+
+  clearTimeout(showToast.timer);
+
+  showToast.timer=setTimeout(()=>{
+    element.classList.remove("show");
+  },2700);
+}
+
+function escapeHtml(value){
+  return String(value)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+
+function shadeColor(hex,amount){
+  const number=parseInt(hex.replace("#",""),16);
+  const r=Math.min(255,Math.max(0,(number>>16)+amount));
+  const g=Math.min(255,Math.max(0,((number>>8)&255)+amount));
+  const b=Math.min(255,Math.max(0,(number&255)+amount));
+
+  return`rgb(${r},${g},${b})`;
+}
+
+function applyAppearance(){
+  document.body.classList.toggle("dark",state.dark);
+
+  document.documentElement.style.setProperty("--accent",state.accent);
+  document.documentElement.style.setProperty("--accent2",shadeColor(state.accent,35));
+
+  document.getElementById("nameInput").value=state.name||"";
+
+  document.querySelectorAll(".color-dot").forEach(dot=>{
+    dot.classList.toggle("active",dot.dataset.color===state.accent);
+  });
+}
+
+function getGreeting(){
+  const hour=new Date().getHours();
+  let greeting="Good evening";
+
+  if(hour<12)greeting="Good morning";
+  else if(hour<18)greeting="Good afternoon";
+
+  return state.name?`${greeting}, ${state.name}.`:`${greeting}.`;
+}
+
+function currentQuote(){
+  return quotes[currentQuoteIndex]||quotes[0];
+}
+
+function renderQuote(prefix){
+  const quote=currentQuote();
+
+  document.getElementById(`${prefix}QuoteText`).textContent=`“${quote.text}”`;
+  document.getElementById(`${prefix}QuoteAuthor`).textContent=`— ${quote.author}`;
+  document.getElementById(`${prefix}QuoteCategory`).textContent=
+    quote.category.charAt(0).toUpperCase()+quote.category.slice(1);
+}
+
+function nextQuote(){
+  currentQuoteIndex=Math.floor(Math.random()*quotes.length);
+  state.quoteIndex=currentQuoteIndex;
+  saveState();
+  renderQuote("dash");
+  renderQuote("library");
+}
+
+function saveCurrentQuote(){
+  const quote=currentQuote();
+
+  if(state.savedQuotes.some(item=>item.text===quote.text)){
+    showToast("This quote is already saved.");
+    return;
+  }
+
+  state.savedQuotes.unshift({
+    ...quote,
+    savedAt:new Date().toISOString()
+  });
+
+  saveState();
+  renderAll();
+  showToast("Quote saved.");
+}
+
+async function shareCurrentQuote(){
+  const quote=currentQuote();
+  const text=`“${quote.text}” — ${quote.author}`;
+
+  try{
+    if(navigator.share){
+      await navigator.share({
+        title:"RiseDaily quote",
+        text
+      });
+    }else{
+      await navigator.clipboard.writeText(text);
+      showToast("Quote copied to clipboard.");
+    }
+  }catch{
+    showToast("Sharing was cancelled.");
+  }
+}
+
+function renderSavedQuotes(){
+  const list=document.getElementById("savedQuotesList");
+  const search=document.getElementById("quoteSearch").value.toLowerCase();
+  const category=document.getElementById("quoteCategory").value;
+
+  const filtered=state.savedQuotes.filter(quote=>{
+    const matchesSearch=
+      quote.text.toLowerCase().includes(search)||
+      quote.author.toLowerCase().includes(search);
+
+    const matchesCategory=
+      category==="all"||quote.category===category;
+
+    return matchesSearch&&matchesCategory;
+  });
+
+  document.getElementById("quoteCount").textContent=
+    `${state.savedQuotes.length} saved`;
+
+  if(!filtered.length){
+    list.innerHTML=`
+      <div style="color:var(--muted);padding:14px 0;">
+        No saved quotes match your search.
+      </div>
+    `;
+    return;
+  }
+
+  list.innerHTML=filtered.map(quote=>`
+    <div class="saved-quote">
+      <p>“${escapeHtml(quote.text)}”</p>
+      <small>${escapeHtml(quote.author)} · ${quote.category}</small>
+
+      <div class="saved-actions">
+        <button class="ghost-button copy-saved"
+          data-copy="${encodeURIComponent(`“${quote.text}” — ${quote.author}`)}">
+          Copy
+        </button>
+
+        <button class="danger-button remove-saved"
+          data-remove="${encodeURIComponent(quote.text)}">
+          Remove
+        </button>
+      </div>
+    </div>
+  `).join("");
+
+  list.querySelectorAll(".copy-saved").forEach(button=>{
+    button.addEventListener("click",async()=>{
+      await navigator.clipboard.writeText(
+        decodeURIComponent(button.dataset.copy)
+      );
+
+      showToast("Quote copied.");
+    });
+  });
+
+  list.querySelectorAll(".remove-saved").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const text=decodeURIComponent(button.dataset.remove);
+
+      state.savedQuotes=state.savedQuotes.filter(
+        quote=>quote.text!==text
+      );
+
+      saveState();
+      renderAll();
+      showToast("Quote removed.");
+    });
+  });
+}
+
+function checkNewDay(){
+  const today=todayKey();
+
+  if(state.goalDate!==today){
+    state.goals=state.goals.map(goal=>({
+      ...goal,
+      completed:false
+    }));
+
+    state.goalDate=today;
+    state.mood="";
+    saveState();
+  }
+}
+
+function renderGoals(){
+  const containers=[
+    document.getElementById("dashGoalList"),
+    document.getElementById("mainGoalList")
+  ];
+
+  const completed=state.goals.filter(goal=>goal.completed).length;
+  const total=state.goals.length;
+  const percent=total?Math.round(completed/total*100):0;
+
+  containers.forEach(container=>{
+    container.innerHTML=state.goals.map(goal=>`
+      <div class="goal-row ${goal.completed?"completed":""}">
+        <button class="goal-check" data-goal="${goal.id}">
+          ${goal.completed?"✓":""}
+        </button>
+
+        <span class="goal-text">${escapeHtml(goal.text)}</span>
+
+        <button class="icon-button delete-goal" data-goal="${goal.id}">
+          ×
+        </button>
+      </div>
+    `).join("");
+
+    container.querySelectorAll(".goal-check").forEach(button=>{
+      button.addEventListener("click",()=>{
+        toggleGoal(Number(button.dataset.goal));
+      });
+    });
+
+    container.querySelectorAll(".delete-goal").forEach(button=>{
+      button.addEventListener("click",()=>{
+        deleteGoal(Number(button.dataset.goal));
+      });
+    });
+  });
+
+  document.getElementById("goalProgressText").textContent=
+    `${completed} of ${total}`;
+
+  document.getElementById("goalProgressBar").style.width=`${percent}%`;
+  document.getElementById("mainGoalBar").style.width=`${percent}%`;
+  document.getElementById("mainGoalPercent").textContent=`${percent}%`;
+  document.getElementById("dashGoals").textContent=`${percent}%`;
+
+  if(total>0&&completed===total)completeToday();
+}
+
+function toggleGoal(id){
+  state.goals=state.goals.map(goal=>
+    goal.id===id
+      ?{...goal,completed:!goal.completed}
+      :goal
+  );
+
+  saveState();
+  renderAll();
+}
+
+function deleteGoal(id){
+  state.goals=state.goals.filter(goal=>goal.id!==id);
+  saveState();
+  renderAll();
+}
+
+function completeToday(){
+  const today=todayKey();
+
+  if(state.lastCompletedDate===today)return;
+
+  const yesterday=new Date();
+  yesterday.setDate(yesterday.getDate()-1);
+
+  const yesterdayKey=[
+    yesterday.getFullYear(),
+    String(yesterday.getMonth()+1).padStart(2,"0"),
+    String(yesterday.getDate()).padStart(2,"0")
+  ].join("-");
+
+  state.streak=
+    state.lastCompletedDate===yesterdayKey
+      ?state.streak+1
+      :1;
+
+  state.lastCompletedDate=today;
+  state.completedDays[today]=true;
+
+  saveState();
+
+  showToast(
+    `Great work. Your streak is now ${state.streak} day${state.streak===1?"":"s"}.`
+  );
+}
+
+function renderAffirmation(){
+  document.getElementById("affirmationText").textContent=
+    affirmations[state.affirmationIndex%affirmations.length];
+}
+
+function renderMood(){
+  document.getElementById("moodText").textContent=
+    state.mood?`Feeling ${state.mood}`:"No mood selected";
+
+  document.querySelectorAll(".mood-button").forEach(button=>{
+    button.classList.toggle("active",button.dataset.mood===state.mood);
+  });
+}
+
+function renderJournal(){
+  document.getElementById("journalDate").textContent=formatDate();
+  document.getElementById("journalInput").value=
+    state.journal[todayKey()]||"";
+}
+
+function renderStats(){
+  document.getElementById("dashStreak").textContent=state.streak;
+  document.getElementById("sideStreak").textContent=state.streak;
+  document.getElementById("dashSaved").textContent=state.savedQuotes.length;
+
+  const milestones=[3,7,14,30,60];
+  const next=milestones.find(value=>value>state.streak);
+
+  document.getElementById("dashReward").textContent=
+    next?`${next} days`:"Master";
+}
+
+function renderRewards(){
+  document.querySelectorAll(".reward").forEach(reward=>{
+    reward.classList.toggle(
+      "unlocked",
+      state.streak>=Number(reward.dataset.reward)
+    );
+  });
+}
+
+function renderWeeklyProgress(){
+  const container=document.getElementById("weeklyBars");
+  const now=new Date();
+
+  const days=Array.from({length:7},(_,index)=>{
+    const date=new Date(now);
+    date.setDate(now.getDate()-(6-index));
+
+    const key=[
+      date.getFullYear(),
+      String(date.getMonth()+1).padStart(2,"0"),
+      String(date.getDate()).padStart(2,"0")
+    ].join("-");
+
+    return{
+      label:date.toLocaleDateString(undefined,{weekday:"short"}),
+      complete:Boolean(state.completedDays[key])
+    };
+  });
+
+  container.innerHTML=days.map(day=>`
+    <div class="week-day">
+      <div class="week-bar" style="height:${day.complete?100:12}%"></div>
+      <span>${day.label}</span>
+    </div>
+  `).join("");
+}
+
+function renderAll(){
+  applyAppearance();
+  renderQuote("dash");
+  renderQuote("library");
+  renderSavedQuotes();
+  renderGoals();
+  renderAffirmation();
+  renderMood();
+  renderJournal();
+  renderStats();
+  renderRewards();
+  renderWeeklyProgress();
+
+  document.getElementById("currentDate").textContent=formatDate();
+
+  document.getElementById("datePill").textContent=
+    new Date().toLocaleDateString(undefined,{
+      month:"short",
+      day:"numeric",
+      year:"numeric"
+    });
+
+  document.getElementById("greetingText").textContent=getGreeting();
+}
+
+function switchPage(page){
+  document.querySelectorAll(".page").forEach(item=>{
+    item.classList.toggle("active",item.id===page);
+  });
+
+  document.querySelectorAll(".nav-button").forEach(button=>{
+    button.classList.toggle("active",button.dataset.page===page);
+  });
+
+  document.getElementById("sidebar").classList.remove("open");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function getTimerInputSeconds(){
+  const hours=Math.max(
+    0,
+    Number(document.getElementById("hoursInput").value)||0
+  );
+
+  const minutes=Math.min(
+    59,
+    Math.max(0,Number(document.getElementById("minutesInput").value)||0)
+  );
+
+  const seconds=Math.min(
+    59,
+    Math.max(0,Number(document.getElementById("secondsInput").value)||0)
+  );
+
+  return hours*3600+minutes*60+seconds;
+}
+
+function setTimerInputs(total){
+  document.getElementById("hoursInput").value=Math.floor(total/3600);
+  document.getElementById("minutesInput").value=Math.floor(total%3600/60);
+  document.getElementById("secondsInput").value=total%60;
+}
+
+function formatTimer(seconds){
+  const hours=Math.floor(seconds/3600);
+  const minutes=Math.floor(seconds%3600/60);
+  const remaining=seconds%60;
+
+  if(hours>0){
+    return[
+      String(hours).padStart(2,"0"),
+      String(minutes).padStart(2,"0"),
+      String(remaining).padStart(2,"0")
+    ].join(":");
+  }
+
+  return[
+    String(minutes).padStart(2,"0"),
+    String(remaining).padStart(2,"0")
+  ].join(":");
+}
+
+function renderTimer(){
+  document.getElementById("timerDisplay").textContent=
+    formatTimer(timer.remainingSeconds);
+
+  document.getElementById("pauseTimerButton").textContent=
+    timer.running?"Pause":"Start";
+}
+
+function applyTimer(){
+  const seconds=getTimerInputSeconds();
+
+  if(seconds<=0){
+    showToast("Choose a timer duration first.");
+    return;
+  }
+
+  clearInterval(timer.interval);
+  stopAlarm();
+
+  timer.running=false;
+  timer.totalSeconds=seconds;
+  timer.remainingSeconds=seconds;
+
+  state.timerPreset=Math.floor(seconds/60);
+  saveState();
+
+  document.getElementById("timerStatus").textContent="Timer ready.";
+  renderTimer();
+  showToast("Timer duration applied.");
+}
+
+function toggleTimer(){
+  if(timer.running){
+    clearInterval(timer.interval);
+    timer.running=false;
+    document.getElementById("timerStatus").textContent="Timer paused.";
+    renderTimer();
+    return;
+  }
+
+  if(timer.remainingSeconds<=0){
+    timer.remainingSeconds=timer.totalSeconds;
+  }
+
+  if(timer.remainingSeconds<=0){
+    showToast("Choose a timer duration first.");
+    return;
+  }
+
+  timer.running=true;
+  document.getElementById("timerStatus").textContent="Timer is running.";
+
+  timer.interval=setInterval(()=>{
+    timer.remainingSeconds--;
+    renderTimer();
+
+    if(timer.remainingSeconds<=0)finishTimer();
+  },1000);
+
+  renderTimer();
+}
+
+function resetTimer(){
+  clearInterval(timer.interval);
+  stopAlarm();
+
+  timer.running=false;
+  timer.remainingSeconds=timer.totalSeconds;
+
+  document.getElementById("timerStatus").textContent="Timer reset.";
+  renderTimer();
+}
+
+function finishTimer(){
+  clearInterval(timer.interval);
+
+  timer.running=false;
+  timer.remainingSeconds=0;
+
+  document.getElementById("timerStatus").textContent=
+    "Time complete. Stop the alarm when you are ready.";
+
+  renderTimer();
+  playAlarm();
+
+  if("Notification" in window&&Notification.permission==="granted"){
+    new Notification("RiseDaily timer complete",{
+      body:"Your focus session has ended. The alarm is repeating."
+    });
+  }
+
+  showToast("Timer complete. Alarm is repeating.");
+}
+
+function playAlarm(){
+  stopAlarm();
+
+  const type=document.querySelector(
+    'input[name="alarm"]:checked'
+  )?.value||"soft";
+
+  if(type==="silent"){
+    showToast("Silent mode is enabled.");
+    return;
+  }
+
+  const AudioContext=
+    window.AudioContext||window.webkitAudioContext;
+
+  if(!AudioContext){
+    showToast("This browser does not support alarm sounds.");
+    return;
+  }
+
+  audioContext=new AudioContext();
+
+  function tone(frequency,start,duration,volume=.14){
+    const oscillator=audioContext.createOscillator();
+    const gain=audioContext.createGain();
+
+    oscillator.type=type==="bright"?"sine":"triangle";
+    oscillator.frequency.value=frequency;
+
+    gain.gain.setValueAtTime(
+      0,
+      audioContext.currentTime+start
+    );
+
+    gain.gain.linearRampToValueAtTime(
+      volume,
+      audioContext.currentTime+start+.04
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      .001,
+      audioContext.currentTime+start+duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start(audioContext.currentTime+start);
+    oscillator.stop(audioContext.currentTime+start+duration+.05);
+  }
+
+  function pattern(){
+    if(type==="soft"){
+      tone(520,0,.8,.13);
+    }
+
+    if(type==="double"){
+      tone(620,0,.45);
+      tone(620,.7,.45);
+    }
+
+    if(type==="bright"){
+      tone(880,0,.65,.16);
+      tone(1175,.28,.65,.13);
+      tone(880,.56,.65,.16);
+    }
+  }
+
+  pattern();
+
+  alarmLoop=setInterval(()=>{
+    pattern();
+  },1800);
+
+  document.getElementById("stopAlarmButton").style.display="inline-block";
+  showToast("Alarm is repeating until you stop it.");
+}
+
+function stopAlarm(){
+  if(alarmLoop){
+    clearInterval(alarmLoop);
+    alarmLoop=null;
+  }
+
+  if(audioContext){
+    audioContext.close().catch(()=>{});
+    audioContext=null;
+  }
+
+  document.getElementById("stopAlarmButton").style.display="none";
+}
+
+function exportData(){
+  const file=new Blob(
+    [JSON.stringify(state,null,2)],
+    {type:"application/json"}
+  );
+
+  const url=URL.createObjectURL(file);
+  const link=document.createElement("a");
+
+  link.href=url;
+  link.download=`risedaily-backup-${todayKey()}.json`;
+  link.click();
+
+  URL.revokeObjectURL(url);
+  showToast("Your RiseDaily data was exported.");
+}
+
+document.querySelectorAll(".nav-button").forEach(button=>{
+  button.addEventListener("click",()=>{
+    switchPage(button.dataset.page);
+  });
+});
+
+const sidebar=document.getElementById("sidebar");
+const mobileMenu=document.getElementById("mobileMenu");
+
+mobileMenu.addEventListener("click",event=>{
+  event.stopPropagation();
+  sidebar.classList.toggle("open");
+});
+
+document.addEventListener("click",event=>{
+  if(
+    window.innerWidth<=800 &&
+    !sidebar.contains(event.target) &&
+    !mobileMenu.contains(event.target)
+  ){
+    sidebar.classList.remove("open");
+  }
+});
+
+document.getElementById("newQuoteButton")
+  .addEventListener("click",nextQuote);
+
+document.getElementById("libraryNewQuote")
+  .addEventListener("click",nextQuote);
+
+document.getElementById("saveDashQuoteButton")
+  .addEventListener("click",saveCurrentQuote);
+
+document.getElementById("librarySaveQuote")
+  .addEventListener("click",saveCurrentQuote);
+
+document.getElementById("shareDashQuoteButton")
+  .addEventListener("click",shareCurrentQuote);
+
+document.getElementById("libraryShareQuote")
+  .addEventListener("click",shareCurrentQuote);
+
+document.getElementById("newAffirmationButton")
+  .addEventListener("click",()=>{
+    state.affirmationIndex=
+      (state.affirmationIndex+1)%affirmations.length;
+
+    saveState();
+    renderAffirmation();
+  });
+
+document.querySelectorAll(".mood-button").forEach(button=>{
+  button.addEventListener("click",()=>{
+    state.mood=button.dataset.mood;
+    saveState();
+    renderMood();
+    showToast("Mood saved.");
+  });
+});
+
+document.getElementById("goalForm")
+  .addEventListener("submit",event=>{
+    event.preventDefault();
+
+    const input=document.getElementById("goalInput");
+    const text=input.value.trim();
+
+    if(!text)return;
+
+    state.goals.push({
+      id:Date.now(),
+      text,
+      completed:false
+    });
+
+    input.value="";
+    saveState();
+    renderAll();
+    showToast("Goal added.");
+  });
+
+document.getElementById("resetGoalsButton")
+  .addEventListener("click",()=>{
+    state.goals=state.goals.map(goal=>({
+      ...goal,
+      completed:false
+    }));
+
+    saveState();
+    renderAll();
+    showToast("Today's goals were reset.");
+  });
+
+document.getElementById("saveJournalButton")
+  .addEventListener("click",()=>{
+    state.journal[todayKey()]=
+      document.getElementById("journalInput").value;
+
+    saveState();
+    showToast("Journal entry saved.");
+  });
+
+document.querySelectorAll(".prompt-button").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const journal=document.getElementById("journalInput");
+
+    journal.value+=
+      `${journal.value?"\n\n":""}${button.textContent.trim()}\n`;
+
+    journal.focus();
+  });
+});
+
+document.getElementById("quoteSearch")
+  .addEventListener("input",renderSavedQuotes);
+
+document.getElementById("quoteCategory")
+  .addEventListener("change",renderSavedQuotes);
+
+document.getElementById("applyTimerButton")
+  .addEventListener("click",applyTimer);
+
+document.getElementById("pauseTimerButton")
+  .addEventListener("click",toggleTimer);
+
+document.getElementById("resetTimerButton")
+  .addEventListener("click",resetTimer);
+
+document.getElementById("stopAlarmButton")
+  .addEventListener("click",()=>{
+    stopAlarm();
+    showToast("Alarm stopped.");
+  });
+
+document.getElementById("testAlarmButton")
+  .addEventListener("click",playAlarm);
+
+document.getElementById("notificationButton")
+  .addEventListener("click",async()=>{
+    if(!("Notification" in window)){
+      showToast("Notifications are not supported here.");
+      return;
+    }
+
+    const permission=await Notification.requestPermission();
+
+    if(permission==="granted"){
+      showToast("Timer notifications are enabled.");
+    }else{
+      showToast("Notifications were not enabled.");
+    }
+  });
+
+document.querySelectorAll(".preset-button").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const minutes=Number(button.dataset.minutes);
+
+    clearInterval(timer.interval);
+    stopAlarm();
+
+    timer.running=false;
+    timer.totalSeconds=minutes*60;
+    timer.remainingSeconds=minutes*60;
+
+    state.timerPreset=minutes;
+    saveState();
+
+    setTimerInputs(timer.remainingSeconds);
+
+    document.querySelectorAll(".preset-button").forEach(item=>{
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    document.getElementById("timerStatus").textContent=
+      `${minutes}-minute timer selected.`;
+
+    renderTimer();
+  });
+});
+
+document.querySelectorAll('input[name="alarm"]').forEach(input=>{
+  input.addEventListener("change",()=>{
+    state.timerAlarm=input.value;
+    saveState();
+  });
+});
+
+document.getElementById("settingsThemeButton")
+  .addEventListener("click",()=>{
+    state.dark=!state.dark;
+    saveState();
+    applyAppearance();
+  });
+
+document.getElementById("nameInput")
+  .addEventListener("input",event=>{
+    state.name=event.target.value;
+    saveState();
+    document.getElementById("greetingText").textContent=getGreeting();
+  });
+
+document.querySelectorAll(".color-dot").forEach(dot=>{
+  dot.addEventListener("click",()=>{
+    state.accent=dot.dataset.color;
+    saveState();
+    applyAppearance();
+  });
+});
+
+document.getElementById("exportButton")
+  .addEventListener("click",exportData);
+
+document.getElementById("resetAppButton")
+  .addEventListener("click",()=>{
+    const confirmed=confirm(
+      "Reset all RiseDaily data from this phone? This cannot be undone."
+    );
+
+    if(!confirmed)return;
+
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  });
+
+checkNewDay();
+
+const savedAlarm=document.querySelector(
+  `input[name="alarm"][value="${state.timerAlarm}"]`
+);
+
+if(savedAlarm)savedAlarm.checked=true;
+
+setTimerInputs(timer.totalSeconds);
+renderAll();
+renderTimer();
+</script>
+</body>
+</html>
